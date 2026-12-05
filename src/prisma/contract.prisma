@@ -1,0 +1,41 @@
+// use prisma-8
+
+model User {
+  id         Int                @id @default(autoincrement())
+  name       String
+  email      String             @unique
+  password   String           
+  createdAt  DateTime           @default(now())
+  updatedAt  temporal.UpdatedAt
+  Order Order[]      
+}
+
+model Order {
+  id       Int      @id @default(autoincrement())
+  total    Decimal
+  userId   Int
+  user     User     @relation(fields: [userId], references: [id])
+}
+
+
+
+
+
+
+model product {
+  id                Int    @id @default(autoincrement())
+  name              String
+  description       String 
+  price             Decimal
+  discount          Decimal? 
+  variation variation[]  
+}
+
+model variation {
+id                 Int   @id @default(autoincrement())
+productId          Int
+size               Int
+color              String
+stock              Int
+product  product   @relation(fields: [productId], references: [id])
+}
