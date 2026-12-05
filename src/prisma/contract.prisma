@@ -17,6 +17,11 @@ model Order {
   user     User     @relation(fields: [userId], references: [id])
 }
 
+
+
+
+
+
 model product {
   id                Int    @id @default(autoincrement())
   name              String
