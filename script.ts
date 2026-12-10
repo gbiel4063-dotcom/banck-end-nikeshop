@@ -1,4 +1,4 @@
-import { db } from "./src/prisma/db.js";
+/*import { db } from "./src/prisma/db.js";
 
 async function main() {
   const created = await db.orm.public.User.create({
@@ -34,4 +34,4 @@ console.log(orderuser)
 main().catch((error) => {
   console.error(error);
   process.exit(1);
-});
+});*/
