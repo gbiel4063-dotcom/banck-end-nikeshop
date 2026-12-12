@@ -15,8 +15,8 @@ export async function crateproduct(req,res) {
          
         return res.status(201).json(createproduct)
 
-    } catch(error){
-        return res.status(501).json({message:"error ao criar produto" , error: error.message})
+       } catch(error){
+         return res.status(501).json({message:"error ao criar produto" , error: error.message})
     }
    
 }
