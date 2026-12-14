@@ -5,13 +5,11 @@ export async function crateproduct(req,res) {
         const {name,description,price,discount}=req.body
 
         const createproduct = await db.orm.public.product.create({
-          
                 name,
                 description,
                 price,
-                discount
-            
-        })
+                discount,
+        }) 
          
         return res.status(201).json(createproduct)
 
@@ -35,7 +33,8 @@ export async function getproductbyid(req,res) {
     try{
        const productid = Number( req.params.id)
 
-       const result= await db.orm.public.product.firstOrThrow({id: productid });
+       const result= await db.orm.public.product
+       .firstOrThrow({id: productid });
 
 if (!result){
     return res.status (400).json({message:"protudo não encontrado "})
